@@ -1,5 +1,5 @@
 import logging
-from typing import Optional
+from typing import Literal, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from fastapi.responses import StreamingResponse
@@ -18,7 +18,7 @@ router = APIRouter(
 
 class ChatRequest(BaseModel):
     query: str
-    search_mode: str = "docs_web"
+    search_mode: Literal["docs", "web", "docs_web"] = "docs_web"
     stream: bool = False
     session_id: Optional[int] = None
 

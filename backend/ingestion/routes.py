@@ -14,7 +14,6 @@ from fastapi import (
     UploadFile,
 )
 from fastapi.responses import JSONResponse
-from ingestion.storage_context import reset_current_s3_key, set_current_s3_key
 from pydantic import BaseModel
 
 from auth.jwt import get_current_user
@@ -26,6 +25,7 @@ from ingestion.s3_utils import (
     generate_presigned_url,
     upload_file_to_s3,
 )
+from ingestion.storage_context import reset_current_s3_key, set_current_s3_key
 from limit.rate_limiter import check_document_limit
 
 router = APIRouter(

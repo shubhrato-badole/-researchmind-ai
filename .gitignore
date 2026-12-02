@@ -36,3 +36,12 @@ uploads/
 
 # LangSmith exports (may contain prompts and answers from your account)
 backend/evaluation/results/langsmith_export/
+
+.venv/
+.env
+*.env
+.DS_Store
+*.zip
+*.log
+*.backup
+*.bak

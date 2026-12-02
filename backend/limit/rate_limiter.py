@@ -1,7 +1,7 @@
-from datetime import date;
+from datetime import date
+
 from database.postgres import get_connection
 from database.redis_client import get_redis
-
 
 FREE_LIMITS= {
     "doc_search": 10,

@@ -4,13 +4,13 @@ import traceback
 import uuid
 
 import psycopg2
+from ingestion.storage_context import get_current_s3_key
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from config import CHUNK_OVERLAP, CHUNK_SIZE, GEMINI_API_KEY
 from database.chromadb import get_collection
 from database.postgres import get_connection
-from ingestion.storage_context import get_current_s3_key
 
 
 def _invalidate_bm25_cache(user_id: int) -> None:

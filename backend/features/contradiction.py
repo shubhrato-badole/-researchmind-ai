@@ -1,6 +1,5 @@
 import re
 
-
 NUMBER_PATTERN = re.compile(r"\b\d+(?:\.\d+)?\b")
 WORD_PATTERN = re.compile(r"[a-z0-9]+", re.IGNORECASE)
 CONTEXT_STOPWORDS = {

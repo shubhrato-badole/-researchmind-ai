@@ -1,8 +1,11 @@
-from langchain_core.documents import Document
-from ingestion.utils import process_and_store
-from pptx import Presentation
-import tempfile
 import os
+import tempfile
+
+from langchain_core.documents import Document
+from pptx import Presentation
+
+from ingestion.utils import process_and_store
+
 
 def ingest_pptx(file_bytes: bytes, filename: str, user_id: int, content_hash: str | None = None):
     try:

@@ -1,15 +1,16 @@
 
-from fastapi import APIRouter, Request, Response, Depends
+from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel
+
 from auth.jwt import get_current_user
 from roadmap.roadmap import (
-    generate_roadmap,
-    start_step,
     complete_step,
+    generate_roadmap,
+    generate_step_quiz,
     get_progress,
     get_user_roadmaps,
-    generate_step_quiz,
-    set_subtopic_completed
+    set_subtopic_completed,
+    start_step,
 )
 
 router = APIRouter(

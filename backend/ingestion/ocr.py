@@ -1,9 +1,11 @@
-from langchain_core.documents import Document
-from ingestion.utils import process_and_store
-from PIL import Image
-import pytesseract
-import tempfile
 import os
+import tempfile
+
+import pytesseract
+from langchain_core.documents import Document
+from PIL import Image
+
+from ingestion.utils import process_and_store
 
 
 def ingest_image(file_bytes:bytes ,filename: str, user_id : int ,content_hash: str | None = None):

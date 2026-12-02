@@ -1,15 +1,20 @@
-from fastapi import APIRouter, HTTPException , Response, Request
-from pydantic import BaseModel
-from fastapi.responses import RedirectResponse
-from auth.jwt import create_refresh_token , create_access_token , verify_token , get_current_user
-from database.postgres import get_connection
 import bcrypt
-from auth.goggle_auth import oauth, get_or_create_google_user
-from auth.captcha import verify_captcha
-from auth.otp_utils import generate_otp, save_otp, verify_otp, send_otp_email
-from config import FRONTEND_URL
+from fastapi import APIRouter, HTTPException, Request, Response
+from fastapi.responses import RedirectResponse
+from pydantic import BaseModel
 from slowapi import Limiter
 from slowapi.util import get_remote_address
+
+from auth.captcha import verify_captcha
+from auth.goggle_auth import get_or_create_google_user, oauth
+from auth.jwt import (
+    create_access_token,
+    create_refresh_token,
+    get_current_user,
+    verify_token,
+)
+from auth.otp_utils import generate_otp, save_otp, send_otp_email, verify_otp
+from config import FRONTEND_URL
 from database.postgres import get_connection
 
 router = APIRouter(prefix="/auth" , tags=["auth"]) 

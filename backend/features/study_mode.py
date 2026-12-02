@@ -1,9 +1,12 @@
-from langchain_google_genai import ChatGoogleGenerativeAI
-from database.chromadb import get_collection
-from database.postgres import get_connection
-from config import GEMINI_API_KEY
 import json
 from functools import lru_cache
+
+from langchain_google_genai import ChatGoogleGenerativeAI
+
+from config import GEMINI_API_KEY
+from database.chromadb import get_collection
+from database.postgres import get_connection
+
 
 @lru_cache(maxsize=1)
 def get_llm():

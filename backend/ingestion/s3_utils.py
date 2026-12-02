@@ -1,5 +1,6 @@
-import boto3
 import os
+
+import boto3
 from fastapi import HTTPException
 
 S3_BUCKET = os.getenv("S3_BUCKET_NAME", "researchmind-shubhrato-docs")

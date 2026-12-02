@@ -1,6 +1,9 @@
-import chromadb
-from config import CHROMA_API_KEY, CHROMA_TENANT, CHROMA_DATABASE
 from functools import lru_cache
+
+import chromadb
+
+from config import CHROMA_API_KEY, CHROMA_DATABASE, CHROMA_TENANT
+
 
 @lru_cache(maxsize=1)
 def get_client():

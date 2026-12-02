@@ -1,10 +1,10 @@
+import os
 import random
 import smtplib
-import redis
-from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
-from datetime import datetime
-import os
+from email.mime.text import MIMEText
+
+import redis
 
 OTP_EXPIRY_SECONDS = 600  
 

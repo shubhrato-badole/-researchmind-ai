@@ -1,7 +1,8 @@
 from mcp.server.fastmcp import FastMCP
+
 from agent.graph import run_agent
-from features.study_mode import generate_quiz, generate_summary, generate_flashcards
 from features.evaluation import evaluate_rag
+from features.study_mode import generate_quiz, generate_summary
 
 mcp = FastMCP("ResearchMind")
 

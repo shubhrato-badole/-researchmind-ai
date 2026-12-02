@@ -1,7 +1,9 @@
-from jose import jwt
 from datetime import datetime, timedelta
+
+from fastapi import HTTPException, Request, Response
+from jose import jwt
+
 from config import JWT_SECRET
-from fastapi import Request, HTTPException , Response
 from database.postgres import get_connection
 
 ALGORITHM = "HS256"
@@ -27,7 +29,7 @@ def verify_token(token: str):
     try:
         payload = jwt.decode(token, JWT_SECRET, algorithms=[ALGORITHM])
         return payload.get("user_id")
-    except:
+    except Exception:
         return None
     
 def get_current_user(request: Request, response: Response):

@@ -3,6 +3,8 @@
 import asyncio
 import os
 
+import psycopg2
+import redis
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -11,18 +13,15 @@ from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 from starlette.middleware.sessions import SessionMiddleware
 
+from agent.routes import router as agent_router
+from auth.routes import router as auth_router
 from config import JWT_SECRET
 from database.postgres import create_tables
-from auth.routes import router as auth_router
-from ingestion.routes import router as ingestion_router
-from retrieval.routes import router as retrieval_router
-from agent.routes import router as agent_router
 from features.routes import router as features_router
-from roadmap.routes import router as roadmap_router
+from ingestion.routes import router as ingestion_router
 from payment.routes import router as payment_router
-
-import psycopg2
-import redis
+from retrieval.routes import router as retrieval_router
+from roadmap.routes import router as roadmap_router
 
 limiter = Limiter(key_func=get_remote_address)
 app = FastAPI(title="ResearchMind AI", version="1.0.0")

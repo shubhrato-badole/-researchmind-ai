@@ -1,9 +1,10 @@
-import threading
 import logging
+import threading
+
+from langchain.tools import tool
 
 logger = logging.getLogger(__name__)
 
-from langchain.tools import tool
 
 
 def get_tools(user_id: int):
@@ -25,8 +26,8 @@ def get_tools(user_id: int):
             call_number = search_call_state["count"]
         print(f"[RAG] Document search call {call_number}/2 started.")
         call_marker = f"[DOCUMENT_SEARCH_CALL: {call_number}/2]\n"
-        from retrieval.hybrid_search import hybrid_search
         from features.trust_score import get_trust_score
+        from retrieval.hybrid_search import hybrid_search
         from retrieval.reranker import rerank
 
         for attempt in range(3):
@@ -108,8 +109,8 @@ def get_tools(user_id: int):
         call_marker = f"[DOCUMENT_SEARCH_CALL: {call_number}/2]\n"
 
         try:
-            from retrieval.multi_query import multi_query_search
             from features.trust_score import get_trust_score
+            from retrieval.multi_query import multi_query_search
 
             results = multi_query_search(
                 query=query,

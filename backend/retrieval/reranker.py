@@ -2,8 +2,8 @@ import os
 from functools import lru_cache
 
 from sentence_transformers import CrossEncoder
-from config import TOP_K_RERANK
 
+from config import TOP_K_RERANK
 
 RERANKER_MODEL = os.getenv(
     "RERANKER_MODEL",

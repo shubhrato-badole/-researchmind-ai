@@ -3,9 +3,8 @@ from functools import lru_cache
 
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
-from database.chromadb import get_collection
 from config import GEMINI_API_KEY, TOP_K_RETRIEVAL
-
+from database.chromadb import get_collection
 
 EMBEDDING_MODEL = "gemini-embedding-2"
 EMBEDDING_DIMENSIONS = 768

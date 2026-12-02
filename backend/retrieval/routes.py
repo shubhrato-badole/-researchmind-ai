@@ -1,9 +1,9 @@
-from fastapi import APIRouter, Request, Response, HTTPException, Depends
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel
+
 from auth.jwt import get_current_user
 from limit.rate_limiter import check_daily_limit
 from retrieval.multi_query import multi_query_search
-
 
 router = APIRouter(
     prefix="/search",

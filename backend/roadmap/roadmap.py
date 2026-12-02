@@ -1,11 +1,12 @@
-from langchain_google_genai import ChatGoogleGenerativeAI
-from database.chromadb import get_collection
-from database.postgres import get_connection
-from agent.web_search import search_web
-from ingestion.website import ingest_website
-from config import GEMINI_API_KEY
 import json
 from datetime import date
+
+from langchain_google_genai import ChatGoogleGenerativeAI
+
+from agent.web_search import search_web
+from config import GEMINI_API_KEY
+from database.postgres import get_connection
+from ingestion.website import ingest_website
 from limit.rate_limiter import check_roadmap_limit, mark_roadmap_generated
 
 
@@ -127,12 +128,12 @@ Return valid JSON only, without Markdown fences."""
                     clean_subtopics = [
                         {"title": f"Understand the fundamentals of {title}", "description": f"Learn the core ideas and vocabulary for {title}."},
                         {"title": f"Practise {title}", "description": f"Apply the main ideas of {title} in a small example or exercise."},
-                        {"title": f"Review {title}", "description": f"Review the key ideas and identify what you should be able to explain."},
+                        {"title": f"Review {title}", "description": "Review the key ideas and identify what you should be able to explain."},
                     ]
                 elif len(clean_subtopics) < 3:
                     fallback_subtopics = [
                         {"title": f"Practise {title}", "description": f"Apply the main ideas of {title} in a small example or exercise."},
-                        {"title": f"Review {title}", "description": f"Review the key ideas and identify what you should be able to explain."},
+                        {"title": f"Review {title}", "description": "Review the key ideas and identify what you should be able to explain."},
                     ]
                     for fallback in fallback_subtopics:
                         if len(clean_subtopics) >= 3:

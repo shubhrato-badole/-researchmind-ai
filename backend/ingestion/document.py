@@ -1,7 +1,10 @@
-from langchain_community.document_loaders import Docx2txtLoader, TextLoader
-from ingestion.utils import process_and_store
-import tempfile
 import os
+import tempfile
+
+from langchain_community.document_loaders import Docx2txtLoader, TextLoader
+
+from ingestion.utils import process_and_store
+
 
 def ingest_word(file_bytes: bytes, filename: str, user_id: int , content_hash: str | None = None):
     with tempfile.NamedTemporaryFile(delete=False, suffix=".docx") as tmp:

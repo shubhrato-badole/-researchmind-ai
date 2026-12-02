@@ -1,8 +1,10 @@
+import secrets
+
+import bcrypt
 from authlib.integrations.starlette_client import OAuth
+
 from config import GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
 from database.postgres import get_connection
-import secrets
-import bcrypt
 
 oauth = OAuth()
 oauth.register(

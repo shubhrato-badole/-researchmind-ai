@@ -1,8 +1,10 @@
-from fastapi import APIRouter, Request, Response, Depends, HTTPException
+import logging
+from typing import Optional
+
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
-from typing import Optional
-import logging
+
 from auth.jwt import get_current_user
 from database.postgres import get_connection
 
@@ -46,8 +48,8 @@ def list_sessions(request: Request, response: Response):
 
 @router.post("/")
 def chat(data: ChatRequest, request: Request, response: Response):
-    from agent.memory import update_session_title, create_session
     from agent.graph import run_agent, stream_agent
+    from agent.memory import create_session, update_session_title
 
     user_id = get_current_user(request, response)
 

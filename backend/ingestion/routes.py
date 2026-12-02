@@ -4,15 +4,23 @@ import hashlib
 import uuid
 from typing import Any
 
-from fastapi import APIRouter, Depends, File, HTTPException, Request, Response, UploadFile
+from fastapi import (
+    APIRouter,
+    Depends,
+    File,
+    HTTPException,
+    Request,
+    Response,
+    UploadFile,
+)
 from fastapi.responses import JSONResponse
+from ingestion.storage_context import reset_current_s3_key, set_current_s3_key
 from pydantic import BaseModel
 
 from auth.jwt import get_current_user
 from database.chromadb import get_collection
 from database.postgres import get_connection
 from ingestion.cleanup import enqueue_cleanup_job, process_cleanup_job
-from ingestion.storage_context import reset_current_s3_key, set_current_s3_key
 from ingestion.s3_utils import (
     delete_file_from_s3,
     generate_presigned_url,

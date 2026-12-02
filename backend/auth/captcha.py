@@ -1,5 +1,7 @@
 import httpx
+
 from config import RECAPTCHA_SECRET_KEY
+
 
 async def verify_captcha(token: str) -> bool:
     if not token or not RECAPTCHA_SECRET_KEY:
@@ -16,5 +18,5 @@ async def verify_captcha(token: str) -> bool:
             )
             result = response.json()
             return result.get("success", False) and result.get("score", 0) > 0.5
-    except:
+    except Exception:
         return True  

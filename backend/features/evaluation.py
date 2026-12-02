@@ -1,13 +1,14 @@
+from datasets import Dataset
 from ragas import evaluate
 from ragas.metrics import (
-    faithfulness,
     answer_relevancy,
     context_precision,
-    context_recall
+    faithfulness,
 )
-from datasets import Dataset
-from retrieval.multi_query import multi_query_search
+
 from agent.graph import run_agent
+from retrieval.multi_query import multi_query_search
+
 
 def evaluate_rag(query: str, user_id: int):
     """Evaluate RAG quality for a given query"""

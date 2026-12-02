@@ -2,8 +2,8 @@
 
 from io import BytesIO
 
-from pypdf import PdfReader
 from langchain_core.documents import Document
+from pypdf import PdfReader
 
 from ingestion.utils import process_and_store
 

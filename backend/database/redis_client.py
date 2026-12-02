@@ -1,4 +1,5 @@
 import redis
+
 from config import REDIS_URL
 
 _client = None

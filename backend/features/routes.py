@@ -1,20 +1,21 @@
-from fastapi import APIRouter, Request, Response, Depends, UploadFile, File, HTTPException
-from pydantic import BaseModel
 from typing import Optional
+
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from pydantic import BaseModel
+
 from auth.jwt import get_current_user
 from features.study_mode import (
-    generate_quiz,
     check_answer,
-    save_score,
-    get_score_history,
-    get_weak_topics,
-    get_user_topics,
+    evaluate_interview_answer,
     generate_flashcards,
-    generate_summary,
     generate_interview_question,
-    evaluate_interview_answer
+    generate_quiz,
+    generate_summary,
+    get_score_history,
+    get_user_topics,
+    get_weak_topics,
+    save_score,
 )
-from agent.graph import run_agent
 
 router = APIRouter(
     prefix="/features",
